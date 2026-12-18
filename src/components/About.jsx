@@ -1,8 +1,33 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { GraduationCap, Cpu, Layers, GitBranch, ArrowUpRight, Code2 } from 'lucide-react';
 import { aboutData, personalInfo } from '../data/portfolioData';
 
+const EXCLUDED_REPOS = new Set(['sailesh-portfolio', 'portfolio']);
+
 export default function About() {
+  const [repoStats, setRepoStats] = useState({ total: 17, showcase: 16 });
+
+  useEffect(() => {
+    async function fetchRepoStats() {
+      try {
+        const res = await fetch('https://api.github.com/users/sailesh-01/repos?per_page=100');
+        if (!res.ok) return;
+        const repos = await res.json();
+        if (Array.isArray(repos) && repos.length > 0) {
+          const nonForks = repos.filter((r) => !r.fork);
+          const showcase = nonForks.filter((r) => !EXCLUDED_REPOS.has(r.name));
+          setRepoStats({
+            total: nonForks.length,
+            showcase: showcase.length
+          });
+        }
+      } catch {
+        // Keep default fallback counts if offline or rate-limited
+      }
+    }
+
+    fetchRepoStats();
+  }, []);
   return (
     <section id="about" className="py-24 relative z-10 px-4 sm:px-6 border-t border-slate-800/60">
       <div className="max-w-6xl mx-auto">
@@ -102,11 +127,11 @@ export default function About() {
                 {/* Telemetry Stats 3-Column Grid */}
                 <div className="grid grid-cols-3 gap-2 text-center border-b border-slate-800/80 pb-3">
                   <div className="flex flex-col items-center">
-                    <span className="font-mono text-xl sm:text-2xl font-bold text-cyber">15</span>
+                    <span className="font-mono text-xl sm:text-2xl font-bold text-cyber">{repoStats.total}</span>
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Repositories</span>
                   </div>
                   <div className="flex flex-col items-center border-x border-slate-800/80">
-                    <span className="font-mono text-xl sm:text-2xl font-bold text-neural">14</span>
+                    <span className="font-mono text-xl sm:text-2xl font-bold text-neural">{repoStats.showcase}</span>
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Showcase Apps</span>
                   </div>
                   <div className="flex flex-col items-center">
