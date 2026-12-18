@@ -4,13 +4,19 @@ export default function CustomCursor() {
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
 
   useEffect(() => {
-    // Check if device is touch or coarse pointer
-    const isCoarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (isCoarse) {
-      setIsTouch(true);
+    // Check if device has coarse pointer (touch device) or user prefers reduced motion
+    const coarseMedia = window.matchMedia('(pointer: coarse)');
+    const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const checkDisabled = () => {
+      return coarseMedia.matches || motionMedia.matches;
+    };
+
+    if (checkDisabled()) {
+      setIsDisabled(true);
       return;
     }
 
@@ -42,15 +48,23 @@ export default function CustomCursor() {
     document.body.addEventListener('mouseenter', onMouseEnter);
     document.body.addEventListener('mouseleave', onMouseLeave);
 
+    const handleCoarseChange = () => setIsDisabled(checkDisabled());
+    const handleMotionChange = () => setIsDisabled(checkDisabled());
+
+    coarseMedia.addEventListener?.('change', handleCoarseChange);
+    motionMedia.addEventListener?.('change', handleMotionChange);
+
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseover', onElementHover);
       document.body.removeEventListener('mouseenter', onMouseEnter);
       document.body.removeEventListener('mouseleave', onMouseLeave);
+      coarseMedia.removeEventListener?.('change', handleCoarseChange);
+      motionMedia.removeEventListener?.('change', handleMotionChange);
     };
   }, [isVisible]);
 
-  if (isTouch || !isVisible) return null;
+  if (isDisabled || !isVisible) return null;
 
   return (
     <div className={isHovering ? 'cursor-hover' : ''}>

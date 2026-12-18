@@ -14,10 +14,9 @@ export const personalInfo = {
   email: "ssaileshm@gmail.com",
   phone: "+91 94867 80683",
   roles: [
-    "AI & Data Science Undergrad",
-    "Full-Stack Web Developer",
-    "Machine Learning Enthusiast",
-    "Algorithmic Problem Solver"
+    "AI & Full-Stack Developer",
+    "Machine Learning Student",
+    "Builder of Scalable Web Apps"
   ],
   bioShort:
     "Undergraduate student in Artificial Intelligence and Data Science at Erode Sengunthar Engineering College (2024–2028). Passionate about architecting intelligent systems, data-driven pipelines, and high-performance full-stack web experiences.",

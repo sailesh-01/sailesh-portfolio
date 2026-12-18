@@ -113,8 +113,8 @@ export default function BackgroundEffects() {
 
           if (dist < 110) {
             ctx.beginPath();
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
-            ctx.lineWidth = 0.65;
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
+            ctx.lineWidth = 0.6;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.stroke();

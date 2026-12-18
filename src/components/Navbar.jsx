@@ -81,7 +81,7 @@ export default function Navbar() {
                 className={`px-4 py-1.5 rounded-full font-mono text-xs transition-all ${
                   isActive
                     ? 'bg-cyber/15 text-cyber font-semibold shadow-[0_0_12px_rgba(56,189,248,0.2)]'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                 }`}
               >
                 {link.name}
@@ -93,10 +93,13 @@ export default function Navbar() {
         {/* Right Action CTA */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="#contact"
+            href="/assets/resume.pdf"
+            download="Sailesh_S_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-mono text-xs px-4 py-2 rounded-lg bg-slate-900/80 border border-cyber/30 hover:border-cyber text-cyber hover:bg-cyber/10 transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(56,189,248,0.1)]"
           >
-            <span>Let's Talk</span>
+            <span>Resume</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -138,9 +141,20 @@ export default function Navbar() {
               );
             })}
             <a
+              href="/assets/resume.pdf"
+              download="Sailesh_S_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="mt-3 w-full text-center font-mono text-sm py-2.5 rounded-lg bg-slate-900 border border-cyber/40 text-cyber font-medium flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(56,189,248,0.15)]"
+            >
+              <span>Download Resume</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
               href="#contact"
               onClick={() => setIsOpen(false)}
-              className="mt-3 w-full text-center font-mono text-sm py-3 rounded-lg bg-cyber text-canvas font-bold shadow-[0_0_20px_rgba(56,189,248,0.4)]"
+              className="mt-2 w-full text-center font-mono text-sm py-3 rounded-lg bg-cyber text-canvas font-bold shadow-[0_0_20px_rgba(56,189,248,0.4)]"
             >
               Get In Touch
             </a>

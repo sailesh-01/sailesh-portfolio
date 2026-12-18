@@ -15,7 +15,7 @@ import BackToTop from './components/BackToTop';
 
 export default function App() {
   const [bootComplete, setBootComplete] = useState(
-    typeof window !== 'undefined' && sessionStorage.getItem('ai_core_booted') === 'true'
+    typeof window !== 'undefined' && (sessionStorage.getItem('ai_core_booted') === 'true' || window.location.search.includes('noboot'))
   );
 
   return (
