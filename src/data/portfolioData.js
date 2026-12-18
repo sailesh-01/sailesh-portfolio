@@ -185,7 +185,7 @@ export const projectsData = {
         "A secure, high-throughput management system built for academic institutions. Features automated attendance registers, real-time mark tracking, role-based access, and instant exportable compliance reporting with Supabase cloud persistence.",
       stack: ["Node.js", "Express", "Supabase", "Vercel"],
       github: "https://github.com/sailesh-01/attendx",
-      demo: "https://attendx-ten.vercel.app",
+      demo: "https://github.com/sailesh-01/attendx",
       status: "Production Ready",
       category: "Full-Stack",
       featured: true

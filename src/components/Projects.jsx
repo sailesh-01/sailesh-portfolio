@@ -330,7 +330,7 @@ export default function Projects() {
               description: desc,
               stack,
               github: r.html_url,
-              demo: r.homepage || fallback?.demo || r.html_url,
+              demo: r.homepage || r.html_url,
               status,
               category,
               stars: r.stargazers_count,
